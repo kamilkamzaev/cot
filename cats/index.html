@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <title>Random Cat</title>
+  </head>
+
+  <body class="bg-gray-800 flex justify-center items-center min-h-screen p-5">
+    <div
+      class="bg-gray-700 max-w-md w-full rounded-lg flex flex-col items-center text-center p-6 gap-6"
+    >
+      <h2 class="text-green-400 font-bold text-2xl">Random Cat</h2>
+
+      <div id="card" class="text-white"></div>
+
+      <div
+        id="knopka"
+        class="rounded-full p-4 bg-green-400 hover:bg-emerald-400 cursor-pointer text-2xl"
+      >
+
+      </div>
+    </div>
+
+    <script>
+      const btn = document.getElementById("knopka");
+      const card = document.getElementById("card");
+
+      const url = "https://api.thecatapi.com/v1/images/search";
+
+      async function showCat() {
+        const response = await fetch(url);
+        const data = await response.json();
+
+
+        const cat = data[0];
+
+        card.innerHTML = `
+          <img
+            src="${cat.url}"
+            alt="Random Cat"
+            class="w-80 h-80 object-cover rounded-lg shadow-lg"
+          />
+          <p class="mt-4 text-gray-300">Cat ID: ${cat.id}</p>
+        `;
+      }
+
+      btn.addEventListener("click", showCat);
+
+      showCat();
+    </script>
+  </body>
+</html>
